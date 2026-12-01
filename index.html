@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vigia Recife</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css"></head><body>
+
+<div id="fl"><button id="fb" aria-label="Menu de telas">☰ 8 telas</button><div id="fm"></div></div>
+
+<section class="scr" id="s1"><div class="in1">
+ <div class="logo" style="padding:0"><i>🛡</i>Vigia Recife</div>
+ <div class="eb" style="margin-top:60px;color:#9db3b8">INTELIGÊNCIA URBANA PREVENTIVA</div>
+ <h1>Antecipar problemas. <em>Proteger experiências.</em></h1>
+ <p style="color:#aebfc3;max-width:440px;margin-bottom:28px">Informação confiável para você viver Recife com mais tranquilidade — antes de sair de casa.</p>
+ <button class="btn" data-go="s2">Começar agora →</button> <small style="color:#8aa;margin-left:12px">Gratuito para cidadãos e visitantes</small>
+ <div style="margin-top:80px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #ffffff1f;padding-top:20px"><span>● Recife agora · Monitoramento ativo</span><span>Índice geral <b class="sf" style="font-size:44px;color:var(--l)">82</b>/100</span></div>
+</div></section>
+
+<section class="scr" id="s2">
+ <div class="lp"><div class="logo" style="padding:0"><i>🛡</i>Vigia Recife</div>
+  <h2>“Cuidar da cidade começa por <em>entender o que ela nos diz.</em>”</h2>
+  <div><small>ÍNDICE PREVENTIVO AGORA</small><div class="sf" style="font-size:60px;color:var(--l)">82</div>Recife em situação estável</div></div>
+ <div class="rp"><form id="lf" novalidate>
+  <div class="tabs" id="tr" role="tablist"><button type="button" class="on" data-role="cidadao">Cidadão / Turista</button><button type="button" data-role="servidor">Servidor público</button></div>
+  <div class="mode" id="md" role="tablist"><button type="button" class="on" data-mode="entrar">Entrar</button><button type="button" data-mode="cadastro">Criar conta</button></div>
+  <div class="eb" id="eb2">BEM-VINDO AO VIGIA RECIFE</div><h1 id="t2" style="font-size:30px">Bom ter você por aqui.</h1><p id="p2">Entre para personalizar alertas e recomendações.</p>
+
+  <div class="fld" id="fn" hidden><label for="rn">Nome completo</label><input class="in" id="rn" autocomplete="name" placeholder="Seu nome"></div>
+  <div class="fld"><label for="le">E-mail</label><input class="in" id="le" type="email" autocomplete="email" placeholder="seu@email.com"></div>
+  <div class="fld" id="ftel" hidden><label for="lt">Telefone <small style="font-weight:400;color:var(--m)">(opcional)</small></label><input class="in" id="lt" type="tel" autocomplete="tel" inputmode="tel" placeholder="(81) 90000-0000"></div>
+  <div class="fld"><label for="ls">Senha</label><div class="pw"><input class="in" id="ls" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="eye" aria-label="Mostrar ou ocultar a senha">👁</button></div><div id="forca" class="forca" hidden><i></i><i></i><i></i><span></span></div></div>
+  <div class="fld" id="fc" hidden><label for="lc">Confirmar senha</label><input class="in" id="lc" type="password" autocomplete="new-password" placeholder="Repita a senha"></div>
+
+  <div id="ro" class="ro"><label style="font-weight:400"><input type="checkbox" id="lem" checked> Lembrar de mim</label><a href="#" id="fg"><b>Esqueci minha senha</b></a></div>
+  <label id="aceite" class="ace" hidden><input type="checkbox" id="ac"> <span>Li e aceito o uso dos meus dados para fins de prevenção e comunicação com a cidade.</span></label>
+  <p id="er2" class="er" role="alert" hidden></p>
+  <button class="btn d" id="lb" style="border-radius:12px">Entrar →</button>
+  <p style="text-align:center;color:var(--m);margin:16px 0">ou</p>
+  <button type="button" class="in" style="font-weight:700;margin:0" id="vis">Continuar como visitante</button>
+  <p id="cp" style="text-align:center;color:var(--m);font-size:13px;margin-top:18px"></p>
+ </form></div>
+</section>
+
+<section class="scr" id="s3"><div class="app"><nav class="side" data-side="c"></nav><main>
+ <div class="eb" id="dt"></div><h1 id="hi">Olá! Como está o seu caminho?</h1>
+ <div class="g2 gm">
+  <div class="card mapcard">
+   <div class="mh"><b>Mapa preventivo<small id="live" class="live">● Conectando…</small></b><div class="leg"><span><i class="ok"></i>Estável</span><span><i class="at"></i>Atenção</span><span><i class="pr"></i>Prioridade</span></div></div>
+   <div class="mapwrap">
+    <div class="map" id="m1"></div>
+    <div class="msearch">
+     <div class="sbox"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Buscar qualquer lugar do Recife: rua, praça, bairro, shopping…" autocomplete="off" aria-label="Buscar lugar"><button type="button" id="qx" hidden aria-label="Limpar busca">✕</button></div>
+     <div id="sug" class="sug" hidden></div>
+    </div>
+    <div class="fabs">
+     <button type="button" id="fgps" title="Minha localização" aria-label="Ir para minha localização">◎</button>
+     <button type="button" id="ffol" title="Seguir minha posição" aria-label="Seguir minha posição">➤</button>
+     <button type="button" id="fman" title="Marcar onde estou no mapa" aria-label="Marcar onde estou no mapa">📌</button>
+     <button type="button" id="flt" title="Ordenar por prioridade" aria-label="Ordenar por prioridade">⇅</button>
+    </div>
+    <div class="sheet" id="sheet" hidden></div>
+   </div>
+  </div>
+  <div><div class="card"><div class="eb">PRÓXIMOS A VOCÊ</div><b class="sf" style="font-size:16px" id="cnt"></b><div id="nl"></div></div>
+  <div class="dk" style="margin-top:14px"><b>✦ Vai sair mais tarde?</b><p style="font-size:12px;color:#aebfc3;margin:4px 0 8px">Descubra os melhores horários antes de ir.</p><button data-go="s7" style="color:var(--l);font-weight:700">Gerar recomendação →</button></div></div></div>
+</main></div></section>
+
+<section class="scr" id="s4"><div class="app"><nav class="side" data-side="c"></nav><main>
+ <button class="card" data-go="s3" style="padding:8px 14px;margin-bottom:14px">← Voltar ao mapa</button>
+ <div class="hero"><span class="tag" style="align-self:flex-start;margin-bottom:8px" id="dtg">SITUAÇÃO ESTÁVEL</span><h1 id="dn">Praça do Arsenal</h1><span id="db">Recife Antigo • Recife</span></div>
+ <div class="g2" style="grid-template-columns:1fr 330px"><div>
+  <div class="card" style="display:flex;gap:20px;align-items:center"><div class="ring ok" id="dr" style="width:84px;height:84px;font-size:30px">86</div><div><div class="eb">ÍNDICE PREVENTIVO</div><b id="dm">Um bom momento para visitar</b><p id="du" style="color:var(--m);font-size:12px"></p></div></div>
+  <div class="ind" id="ind"></div></div>
+ <div class="dk"><div class="eb" style="color:#9db3b8">PULSO DO RECIFE</div><h3 style="font-size:20px;margin-bottom:18px">Veja como este lugar muda ao longo do dia.</h3>
+  <div style="display:flex;justify-content:space-around;text-align:center;font-size:11px" id="mini"></div><p id="mt" style="font-size:12px;margin:16px 0"></p><button data-go="s5" style="font-weight:700">Ver pulso completo →</button></div></div>
+</main></div></section>
+
+<section class="scr" id="s5"><div class="app"><nav class="side" data-side="c"></nav><main>
+ <button class="card" data-go="s4" style="padding:8px 14px;margin-bottom:14px">← <span id="pn">Praça do Arsenal</span></button>
+ <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div class="eb">PULSO DO RECIFE</div><h1>O ritmo do lugar, hora a hora.</h1><p>Previsão preventiva para hoje, baseada no histórico e nas condições atuais.</p></div><div class="card" style="background:#e9f5d3;align-self:flex-start;padding:14px 18px"><small>HORÁRIO RECOMENDADO</small><br><b id="bw">Entre 14h e 18h</b></div></div>
+ <div class="card" style="margin-top:22px"><div style="display:flex;justify-content:space-between"><div><div class="eb">ÍNDICE PREVENTIVO • HOJE</div><b id="pn2">Praça do Arsenal</b></div><div class="leg"><span><i class="ok"></i>Estável</span><span><i class="at"></i>Atenção</span><span><i class="pr"></i>Prioridade</span></div></div><div class="bars" id="bars"></div><div class="hrs" id="hrs"></div></div>
+ <div class="g2" style="grid-template-columns:1fr 1fr 1.3fr"><div class="card"><small>ATENÇÃO RECOMENDADA</small><br><b id="aj">–</b><p style="font-size:12px;color:var(--m)">Redução do fluxo e da atividade comercial no entorno.</p></div><div class="card"><small>MELHOR JANELA</small><br><b id="mj">–</b><p style="font-size:12px;color:var(--m)">Boa iluminação, fluxo equilibrado e comércio ativo.</p></div><div class="dk" style="display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px"><span><small>Planejando outro passeio?</small><br><b>Receba uma recomendação personalizada.</b></span><button class="btn" data-go="s7">Quero evitar riscos →</button></div></div>
+</main></div></section>
+
+<section class="scr" id="s6"><div class="app"><nav class="side" data-side="c"></nav><main>
+ <div class="eb">COMUNICAÇÃO CIDADÃ</div><h1>Viu algo que precisa de atenção?</h1><p>Seu relato ajuda a cidade a agir antes que pequenos problemas cresçam.</p>
+ <div class="g2" style="grid-template-columns:1fr 340px"><form class="card" id="rf"><b>O que está acontecendo?</b><div class="opts" id="ops"></div>
+  <label>Localização</label><div style="display:flex;gap:8px"><input class="in" id="rl" list="ll" placeholder="Escolha o local ou use sua localização" autocomplete="off"><button type="button" class="in" id="geo" style="width:auto;margin:6px 0 16px" aria-label="Usar minha localização">📍</button></div><datalist id="ll"></datalist>
+  <label>Conte um pouco mais</label><textarea class="in" id="rd" rows="4" placeholder="Descreva o que você observou..."></textarea>
+  <label style="display:block;border:1px dashed #b9c4c7;border-radius:12px;padding:18px;text-align:center;margin-bottom:16px;cursor:pointer;font-weight:400"><input type="file" accept="image/*" hidden id="rp"><b id="rpt">+ Adicionar foto</b><br><small style="color:var(--m)">Opcional, mas ajuda na análise</small></label>
+  <button class="btn d">Enviar ocorrência →</button></form>
+ <div class="dk"><b class="sf" style="font-size:20px">🛡 Seu relato é protegido.</b><p style="font-size:12px;color:#aebfc3;margin:10px 0">Seus dados pessoais não serão exibidos publicamente. Use este canal apenas para situações não emergenciais.</p><hr style="border:0;border-top:1px solid #ffffff22"><p style="font-size:12px;margin-top:10px">Em caso de emergência, ligue <b style="color:var(--l)">190</b>.</p></div></div>
+</main></div></section>
+
+<section class="scr" id="s7"><div class="app"><nav class="side" data-side="c"></nav><main>
+ <div class="eb">RECOMENDAÇÃO PERSONALIZADA</div><h1>Você escolhe o destino.<br>O Vigia ajuda no caminho.</h1><p>Combine local, horário e perfil para receber uma leitura preventiva simples.</p>
+ <div class="g2" style="grid-template-columns:1fr 1fr"><form class="card" id="qf"><b>Conte sobre o seu plano</b><hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">
+  <label>Para onde você vai?</label><input class="in" id="qp" list="pl" placeholder="Ex: Recife Antigo"><datalist id="pl"></datalist>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Quando?</label><input class="in" id="qd" type="date"></div><div><label>Horário</label><input class="in" id="qh" type="time" value="21:00"></div></div>
+  <label>Qual é o seu perfil?</label><div class="opts" id="pf" style="margin-bottom:16px"></div><button class="btn d">Gerar recomendação ✦</button></form>
+ <div class="card res" id="rs" style="min-height:340px;display:grid;place-items:center"><div><div style="font-size:30px">✦</div><h3 style="font-size:18px">Sua recomendação aparece aqui.</h3><small style="color:var(--m)">Preencha os dados ao lado para começar.</small></div></div></div>
+</main></div></section>
+
+<section class="scr" id="s8"><div class="app"><nav class="side" data-side="s"></nav><main>
+ <div style="display:flex;justify-content:space-between"><div><div class="eb" id="sdt"></div><h1>Visão geral da cidade</h1></div><small style="color:var(--ok)">● DADOS AO VIVO</small></div>
+ <div class="kp"><div class="card" style="border-color:var(--d)"><small>Índice geral da cidade</small><b id="k1">–</b><br><small id="k1s"></small></div><div class="card" style="border-color:var(--pr)"><small>Regiões prioritárias</small><b id="k2">–</b><br><small id="k2s"></small></div><div class="card" style="border-color:var(--at)"><small>Regiões em atenção</small><b id="k3">–</b><br><small id="k3s"></small></div><div class="card" style="border-color:var(--ok)"><small>Regiões estáveis</small><b id="k4">–</b><br><small id="k4s"></small></div></div>
+ <div class="g2" style="grid-template-columns:1fr 400px;margin-top:0"><div class="card"><div class="eb">MAPA ESTRATÉGICO</div><b>Leitura preventiva por região</b><div class="map" id="m2" style="margin-top:14px"></div><div class="leg" style="justify-content:center;margin-top:10px"><span><i class="ok"></i>Estável 63</span><span><i class="at"></i>Atenção 12</span><span><i class="pr"></i>Prioridade 04</span></div></div>
+ <div class="card"><div class="eb">ÁREAS PRIORITÁRIAS</div><b>Demandam atenção agora</b><div id="pa"></div></div></div>
+ <div class="card" style="margin-top:18px"><div class="eb">OCORRÊNCIAS RECENTES</div><b>Últimas atualizações da cidade</b><div id="oc"></div></div>
+</main></div></section>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/app.js"></script></body></html>
